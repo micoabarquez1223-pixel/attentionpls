@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404: Heart Not Found</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #120f18;
+      font-family: "Courier New", monospace;
+      color: #f8e8ff;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 600px;
+      padding: 35px;
+      border: 2px solid #ff7ac8;
+      border-radius: 18px;
+      background: #1d1728;
+      box-shadow: 0 0 25px rgba(255, 122, 200, 0.4);
+      text-align: center;
+      z-index: 2;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 70px;
+      margin: 0;
+      color: #ff7ac8;
+      animation: glitch 1s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 100% {
+        text-shadow: 2px 2px #7afcff;
+      }
+      50% {
+        text-shadow: -2px -2px #ff3b9d;
+      }
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #ddd;
+    }
+
+    .loading {
+      margin: 25px auto;
+      width: 100%;
+      height: 14px;
+      border-radius: 20px;
+      background: #33263f;
+      overflow: hidden;
+    }
+
+    .bar {
+      width: 0%;
+      height: 100%;
+      background: #ff7ac8;
+      animation: load 3s forwards;
+    }
+
+    @keyframes load {
+      from {
+        width: 0%;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    .message {
+      margin-top: 25px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #2b2138;
+      color: #fff;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 25px;
+      background: #ff7ac8;
+      color: #120f18;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffa8dc;
+      transform: scale(1.08);
+    }
+
+    #secret {
+      min-height: 30px;
+      margin-top: 20px;
+      color: #ffb6df;
+      font-weight: bold;
+    }
+
+    #popup {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(18, 15, 24, 0.9);
+      z-index: 99;
+    }
+
+    #popup.show {
+      display: flex;
+      animation: popupFlash 0.7s ease;
+    }
+
+    #popup .popup-content {
+      font-size: 150px;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.1) rotate(-15deg);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.4) rotate(10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes popupFlash {
+      0% {
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: #ff7ac8;
+      font-size: 22px;
+      animation: floatUp 4s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="popup">
+    <img src="jumpscare.jpg" alt="popup">
+  </div>
+  <audio id="popupSound">
+  <source src="jumpscare.wav" type="audio/mpeg">
+</audio>
+
+  <div class="card">
+    <h1>404</h1>
+    <h2>Heart Not Found</h2>
+
+    <p>
+      The page you're looking for doesn't exist.<br>
+      Searching for books... found.<br>
+      Searching for coffee... found.<br>
+      Searching for anime... found.
+    </p>
+
+    <div class="loading">
+      <div class="bar"></div>
+    </div>
+
+    <div class="message">
+      Error Code: CRSH-001
+    </div>
+
+    <button onclick="fixError()">Fix Error</button>
+
+    <p id="secret"></p>
+  </div>
+
+  <script>
+    let isTyping = false;
+
+    function fixError() {
+      if (isTyping) return;
+
+      const text = "Redirect complete: but my attention keeps going back to you.";
+      const secret = document.getElementById("secret");
+      const popup = document.getElementById("popup");
+      const sound = document.getElementById("popupSound");
+sound.currentTime = 0;
+sound.play();
+
+      isTyping = true;
+      secret.textContent = "";
+
+      popup.classList.add("show");
+
+      setTimeout(() => {
+        popup.classList.remove("show");
+      }, 700);
+
+      let i = 0;
+
+      const typing = setInterval(() => {
+        secret.textContent += text[i];
+        i++;
+
+        if (i >= text.length) {
+          clearInterval(typing);
+          isTyping = false;
+        }
+      }, 50);
+
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.textContent = "♥";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 4000);
+        }, i * 120);
+      }
+    }
+  </script>
+</body>
+</html>
